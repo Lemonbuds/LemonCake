@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lemoncake · Local chat</title>
+  <link rel="icon" type="image/svg+xml" sizes="any" href="/favicon.svg">
+  <link rel="stylesheet" href="/app.css">
+  <script defer src="/app.js"></script>
+</head>
+<body>
+<svg class="defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <symbol id="lemon" viewBox="0 0 40 40">
+    <g stroke="#242a20" stroke-width="2.1" stroke-linejoin="round">
+      <path fill="#ffda43" d="M6 32C0 26 7 11 21 10q2-1 5-1 5-4 7 3c7 12-10 24-20 22q-7 4-7-2Z"/>
+      <path fill="#82ad65" d="M26 10Q18-3 10 4q6 10 16 6Z"/>
+      <path fill="none" stroke-linecap="round" d="M25 11q2-5 8-7"/>
+    </g>
+    <path d="M10 23q2-6 8-8" stroke="#fff9c0" stroke-width="3" stroke-linecap="round" fill="none"/>
+    <circle cx="23" cy="26" r="1" fill="#aa7405"/><circle cx="26" cy="23" r="1" fill="#aa7405"/>
+  </symbol>
+  <symbol id="plug" viewBox="0 0 24 24"><path d="m14 5 3-3m1 7 3-3M12 4l8 8m-7-7-4 4a5 5 0 0 0 7 7l3-5m-9 5-6 6"/></symbol>
+  <symbol id="plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="arrow" viewBox="0 0 24 24"><path d="M12 20V4m-7 7 7-7 7 7"/></symbol>
+  <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M5 16a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2"/></symbol>
+  <symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+</svg>
+<header>
+  <div class="brand"><svg aria-hidden="true"><use href="#lemon"/></svg>Lemoncake</div>
+  <nav>
+    <button id="connect" aria-label="Connect agent" title="Connect agent" disabled><svg><use href="#plug"/></svg><span>Connect agent</span></button>
+    <button id="new"><svg><use href="#plus"/></svg>New chat</button>
+  </nav>
+</header>
+<main>
+  <section id="welcome">
+    <svg viewBox="0 0 208 148" class="cake" aria-hidden="true">
+      <ellipse cx="103" cy="125" rx="86" ry="12" fill="#eae6d9"/>
+      <g stroke="#303228" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5">
+        <path fill="#fffdf5" d="M16 115c0-19 171-20 171 0 0 26-171 26-171 0Z"/>
+        <path fill="#dedcd0" d="M16 115c0 21 171 22 171 0-1 30-171 29-171 0Z"/>
+        <path fill="#eaa83a" d="M45 56q32-19 59-10l60 20v48l-48 12-73-18Z"/>
+        <path fill="#ffda63" d="m45 57 71 18v51l-73-18Z"/>
+        <path fill="#fff3bf" d="m44 80 72 17 48-12v9l-48 12-72-17Z"/>
+        <path fill="#fffdf3" d="M44 49q24-19 62-16l60 28-50 15-72-17Z"/>
+        <path fill="#fff5d0" d="M44 49l72 17 50-5v13c-3 8-8 0-11 5l-2 5q-3 6-7 0c-5-10-21 9-30 2-5-4-14-2-17-6-6-6-8 0-10 5-2 6-10 2-10-6 0-8-8-8-15-10-4-1-4 5-8 4-4-1-3-7-5-8l-7-3Z"/>
+        <path fill="#fffdf4" d="M44 49q27-17 62-16l60 28-50 15Z"/>
+        <path fill="#fff8db" d="M75 47c-4-4-1-10 6-12-1-5 5-9 10-9 0 0 0-5 5-6q3 6 11 7 9 1 9 8c9 1 14 10 7 14q-20 8-48-2Z"/>
+        <path fill="none" d="M81 35q6 4 17 4m-7-13q2 5 8 5"/>
+        <path fill="#7ca05d" d="M110 34q1-19 22-19-1 17-22 19Z"/>
+        <path d="m110 34 13-12" fill="none"/>
+        <g transform="translate(101,34) rotate(-19)">
+          <path fill="#ffcf2f" d="M-21 2A23 23 0 0 0 25 2Z"/>
+          <path fill="#fff5ba" stroke-width="1.6" d="M-16 2A18 18 0 0 0 20 2Z"/>
+          <path fill="none" stroke="#e5a21c" stroke-width="3" d="m-9 12 10-9 2 14m0-14 11 9"/>
+        </g>
+        <path stroke="#c38326" stroke-width="3" d="m57 101 1 1m9-5 1 1m32 13 2-1M70 80h1m-16-5h1m36 30h1m38 7h1m15-8h1m11-25h1m-37 11h1"/>
+        <path fill="#ffe160" stroke-width="2" d="M30 33q0 10 9 10-9 0-9 10 0-10-9-10 9 0 9-10Zm138-10q0 12 10 12-10 0-10 12 0-12-10-12 10 0 10-12Z"/>
+        <path d="m186 76 1 7m-4-3 7-1M51 23l4 5m-5-1 6-4" fill="none" stroke-width="2"/>
+      </g>
+    </svg>
+    <h1>What are we building?</h1>
+    <p>Ask about code, fix a bug, or work through an idea.</p>
+  </section>
+  <section id="messages" aria-label="Conversation" role="log"></section>
+  <div id="dock">
+    <button id="modelTask" aria-haspopup="dialog" hidden></button>
+    <div id="notice" role="alert" hidden></div>
+    <div id="editing" hidden>Sending this edit replaces the message and all later replies.
+      <button id="cancelEdit" type="button">Cancel edit</button>
+    </div>
+    <form id="composer">
+      <textarea id="prompt" dir="auto" placeholder="Ask a question or paste your code…" aria-label="Message" rows="2" required></textarea>
+      <div class="tools">
+        <button type="button" id="model" aria-label="Manage models" aria-haspopup="dialog" aria-controls="models" aria-describedby="modelName" disabled>
+          <i></i><span id="modelName">Connecting…</span>
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>
+        </button>
+        <label class="select"><svg viewBox="0 0 24 24"><path d="M9 17C9 14 5 13 5 9a7 7 0 0 1 14 0c0 4-4 5-4 8ZM10 21h4"/></svg>
+          <select id="effort" aria-label="Reasoning effort">
+            <option value="none">Reasoning off</option><option selected value="low">Low reasoning</option>
+            <option value="medium">Medium reasoning</option><option value="high">High reasoning</option>
+            <option value="xhigh">Extra high reasoning</option>
+          </select>
+        </label>
+        <button id="send" aria-label="Send message" disabled><svg><use href="#arrow"/></svg></button>
+        <button type="button" id="stop" aria-label="Stop generating" hidden><svg viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" fill="currentColor" rx="1"/></svg></button>
+      </div>
+    </form>
+    <div id="ideas">
+      <button data-prompt="Help me find the bug in this code. Explain what causes it and suggest a minimal fix."><svg viewBox="0 0 24 24"><path d="m8 3 2 3m6-3-2 3M9 9h6m-7 5H3m18 0h-5m0-4 4-3M8 10 4 7m12 11 4 3M8 18 4 21M12 14v6"/><rect x="7" y="6" width="10" height="15" rx="5"/></svg>Find a bug</button>
+      <button data-prompt="Write a Python function that merges overlapping intervals. Include tests for edge cases."><svg viewBox="0 0 24 24"><path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16"/></svg>Write a function</button>
+      <button data-prompt="Explain this code step by step, including any assumptions it makes."><svg viewBox="0 0 24 24"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5Q17 3 12 6v14"/></svg>Explain code</button>
+    </div>
+    <p id="privacy"></p>
+  </div>
+</main>
+<footer>
+  <nav aria-label="Lemonbuds links">
+    <a href="https://github.com/Lemonbuds/LemonCake" target="_blank" rel="noopener noreferrer">GitHub</a>
+    <a href="https://huggingface.co/Lemonbuds" target="_blank" rel="noopener noreferrer">Hugging Face</a>
+  </nav>
+  <p><strong>Alpha preview</strong> · You are solely responsible for using this software and its outputs.</p>
+</footer>
+<dialog id="models" aria-labelledby="modelsTitle">
+  <button class="x" aria-label="Close"><svg><use href="#close"/></svg></button>
+  <h2 id="modelsTitle">Local models</h2>
+  <p id="resources"></p>
+  <div id="modelJob" hidden>
+    <div id="modelStatus" role="status"></div>
+    <progress aria-label="Download progress" hidden></progress>
+    <button id="cancelDownload" hidden>Cancel download</button>
+  </div>
+  <div id="modelError" role="alert" hidden></div>
+  <button id="modelRetry" hidden>Retry</button>
+  <div id="modelList"></div>
+  <div id="confirmModel" hidden>
+    <h3></h3>
+    <p id="modelDetails"></p>
+    <p id="flashLicense" hidden>Review the <a href="https://huggingface.co/Lemonbuds/T-Qwen3.8-Flash-Next-CPU-LLMs" target="_blank" rel="noopener noreferrer">Qwen Community License 1.0</a> before using this model.</p>
+    <p id="modelImpact"></p>
+    <div class="modelButtons">
+      <button id="modelBack">Back</button>
+      <button class="primary" id="modelConfirm"></button>
+    </div>
+  </div>
+</dialog>
+<dialog id="connection" aria-labelledby="connTitle">
+  <button class="x" aria-label="Close"><svg><use href="#close"/></svg></button>
+  <h2 id="connTitle">Connect a coding agent</h2>
+  <p>Choose OpenAI Chat Completions in your agent and use these settings while Lemoncake is running.</p>
+  <dl id="settings"></dl>
+  <p id="grok"></p>
+</dialog>
+<dialog id="auth" aria-labelledby="authTitle">
+  <h2 id="authTitle">Unlock local chat</h2>
+  <p>Enter the API key you set when starting Lemoncake. It stays in this tab until you reload.</p>
+  <form id="unlock">
+    <input id="key" type="password" placeholder="LEMONCAKE_KEY" aria-label="API key" autocomplete="off" required>
+    <span id="authError" role="alert"></span>
+    <button class="primary">Connect</button>
+  </form>
+</dialog>
+</body>
+</html>

@@ -1,0 +1,203 @@
+:root {
+  --paper: #faf9f4;
+  --ink: #252820;
+  --muted: #686b61;
+  --rule: #e1e0d7;
+  --yellow: #ffdb4a;
+  font: 16px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color: var(--ink);
+  background: var(--paper);
+}
+* { box-sizing: border-box }
+[hidden], .defs { display: none !important }
+body, h1, h2, p, pre, dd { margin: 0 }
+body { min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column }
+button, select, textarea, input { font: inherit; color: inherit; background: none; border: 0 }
+button, select { cursor: pointer }
+button { display: inline-flex; align-items: center; justify-content: center; gap: 7px; border-radius: 10px; padding: 9px 13px; font-size: 14px; line-height: 1.4; font-weight: 500; transition: background .15s }
+button:disabled { cursor: default }
+button:hover:not(:disabled), label:hover { background: #efeee8 }
+button:focus-visible, select:focus-visible, input:focus-visible, summary:focus-visible { outline: 2px solid #877322; outline-offset: 3px }
+svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0 }
+header, .tools, nav, .brand, label, #model, #ideas, .codebar, #settings dd, .meta { display: flex; align-items: center }
+header { justify-content: space-between; padding: 23px clamp(20px, 3.2vw, 56px); position: sticky; top: 0; z-index: 2; background: var(--paper) }
+.brand { font: bold 26px/1 Georgia, "Times New Roman", serif; letter-spacing: -1px; gap: 9px }
+.brand svg { width: 37px; height: 37px; stroke: none }
+nav { gap: 10px }
+#new { background: #fffefa; border: 1px solid #dad9d0; box-shadow: 0 1px 2px #20150008 }
+#new:hover { background: #f2f1ea }
+main { display: flex; flex: 1; flex-direction: column; width: min(774px, 100%); padding: 0 20px; margin: auto }
+#welcome { text-align: center; margin: auto 0 32px; padding-top: 25px }
+.cake { width: 170px; height: auto; margin-bottom: 13px; stroke: none }
+h1, h2 { font-family: Georgia, "Times New Roman", serif; font-weight: 500; letter-spacing: -.05em; line-height: 1.14 }
+h1 { font-size: clamp(36px, 5vw, 56px) }
+#welcome p { color: var(--muted); margin-top: 12px; font-size: 17px; letter-spacing: -.015em }
+#composer {
+  padding: 20px 16px 14px 20px; border: 1px solid #d9d8cc; border-radius: 23px;
+  background: #fff; box-shadow: 0 5px 17px #33280008, 0 2px 3px #33280006;
+}
+#composer:focus-within { border-color: #bdbba8; box-shadow: 0 6px 24px #3328000c, 0 1px 4px #33280006 }
+#prompt { display: block; width: 100%; padding: 0 3px; outline: none; resize: none; field-sizing: content; min-height: 64px; max-height: min(33vh, 320px); font-size: 17px }
+#prompt::placeholder { color: #797c74 }
+.tools { margin-top: 14px; gap: 12px; font-size: 13px }
+#model { gap: 7px; margin-left: -4px; padding: 7px; font-size: inherit }
+#model svg { width: 14px; height: 14px; stroke-width: 2; color: var(--muted) }
+#model i { height: 8px; width: 8px; background: #9e9e90; border-radius: 50%; box-shadow: 0 0 0 3px #f0f0e9 }
+#model.connected i { background: #44845b; box-shadow: 0 0 0 3px #edf6ed }
+.select { height: 33px; gap: 3px; border-radius: 8px; color: #5e6157; padding: 3px 6px }
+.select svg { width: 16px; height: 16px }
+select { padding: 0; width: auto; font-size: 13px; field-sizing: content }
+#send, #stop { margin-left: auto; border-radius: 50%; width: 42px; height: 42px; flex-shrink: 0; padding: 0; background: var(--yellow) }
+#send:disabled { background: #ffea93; color: #76642a }
+#send:hover:not(:disabled), #stop:hover { background: #f8cb27 }
+#send svg, #stop svg { width: 22px; height: 22px; stroke-width: 2.3 }
+#ideas { justify-content: center; flex-wrap: wrap; margin: 20px 0; gap: 10px }
+#ideas button { border: 1px solid var(--rule); background: #ffffff60; border-radius: 24px; color: #4f534a; padding: 8px 14px; font-size: 13px }
+#ideas button:hover { background: #fff5bf; border-color: #e0ce79 }
+#ideas svg { width: 16px; height: 16px }
+#dock { margin-bottom: auto; padding-bottom: 3vh }
+#privacy { font-size: 12px; text-align: center; color: var(--muted); padding-top: 10px; min-height: 29px }
+#notice, #authError { font-size: 14px; color: #984216; white-space: pre-wrap; overflow-wrap: anywhere }
+#notice { background: #fff4e3; padding: 9px 14px; margin: 8px 0; border-radius: 12px }
+#notice button { text-decoration: underline; padding: 3px 6px }
+#editing { font-size: 14px; background: #fff5bf; padding: 8px 14px; margin: 8px 0; border-radius: 12px }
+#cancelEdit { text-decoration: underline; padding: 3px 6px }
+body.active #welcome, body.active #ideas { display: none }
+body.active #dock { position: sticky; bottom: 0; margin: auto 0 0; padding: 15px 0; background: linear-gradient(transparent, var(--paper) 14px) }
+body.active #prompt { min-height: 38px }
+body.active #composer { padding-top: 14px; padding-bottom: 10px }
+body.active .tools { margin-top: 5px }
+#messages { display: flex; flex-direction: column; min-width: 0; gap: 26px }
+article { white-space: pre-wrap; overflow-wrap: anywhere; line-height: 1.65 }
+article.user { margin-left: auto; max-width: 89%; background: #eeede5; padding: 12px 20px; border-radius: 19px 19px 3px 19px }
+article.reply { padding: 0 6px }
+article .brand { font-size: 20px; margin-bottom: 14px; gap: 6px; letter-spacing: -.6px }
+article .brand svg { width: 27px; height: 27px }
+.meta, details, .pending { font-size: 13px; color: var(--muted) }
+.meta { margin-top: 10px; flex-wrap: wrap; gap: 10px }
+.meta button, dd button, .codebar button { font-size: 12px; padding: 5px 7px }
+.meta svg, dd svg, .codebar svg { width: 15px; height: 15px }
+summary { cursor: pointer }
+details { margin-bottom: 10px }
+details div { border-left: 2px solid var(--rule); padding-left: 13px; max-height: 30vh; overflow: auto; margin-top: 10px }
+pre, code, #settings dd { font: 13px/1.65 SFMono-Regular, Consolas, "Liberation Mono", monospace }
+code { background: #ebeae1; border-radius: 4px; padding: 2px 4px; white-space: pre-wrap }
+pre { background: #232822; color: #f5f6f1; padding: 15px 18px; border-radius: 0 0 14px 14px; overflow-x: auto; white-space: pre }
+.codebar { color: #e5e8de; background: #343932; border-radius: 14px 14px 0 0; padding: 6px 12px 6px 18px; font-size: 13px; justify-content: space-between }
+.codebar button:hover:not(:disabled) { background: #464f43 }
+dialog { width: min(430px, 92%); border: 1px solid var(--rule); border-radius: 22px; padding: 28px; box-shadow: 0 14px 60px #21251d26; background: var(--paper); color: var(--ink) }
+dialog::backdrop { background: #20261f55 }
+dialog h2 { font-size: 29px; margin-right: 28px }
+dialog p { color: var(--muted); font-size: 14px; margin: 14px 0 }
+dialog .x { position: absolute; right: 12px; top: 15px }
+#settings dt { color: var(--muted); font-size: 12px; margin-top: 12px }
+#settings dd { gap: 8px; justify-content: space-between; overflow-wrap: anywhere }
+#unlock { display: grid; gap: 12px }
+#unlock input { width: 100%; padding: 10px; border-radius: 10px; border: 1px solid var(--rule); background: white }
+.primary { background: var(--yellow) }
+footer {
+  display: flex; align-items: center; justify-content: center; gap: 18px; color: var(--muted);
+  text-align: center; font-size: 12px; padding: 15px 18px 21px;
+}
+footer nav { gap: 16px }
+footer a { color: var(--ink); font-weight: 500; text-decoration: none }
+footer a::after { content: "↗"; margin-left: 3px; color: var(--muted) }
+footer a:hover { text-decoration: underline; text-underline-offset: 3px }
+footer p { text-wrap: balance; border-left: 1px solid var(--rule); padding-left: 18px }
+footer strong { font-weight: 600 }
+#models { width: min(680px, 94%); max-height: 92dvh; overscroll-behavior: contain }
+#models h3 { font-size: 17px; margin: 0; letter-spacing: -.015em }
+#models[open] { display: flex; flex-direction: column }
+#models .x { right: 16px }
+#resources { margin: 6px 0 20px; font-size: 13px }
+#modelList {
+  display: grid; gap: 8px; grid-auto-rows: max-content; overflow-y: auto; overscroll-behavior: contain;
+  padding: 4px; margin: -4px; min-height: 84px;
+}
+#modelList .modelGroup {
+  display: flex; align-items: center; gap: 7px; font-size: 14px; color: #50544a; margin: 9px 0 2px;
+}
+#modelList .modelGroup:first-child { margin-top: 0 }
+#modelList .modelGroup svg { width: 22px; height: 22px; stroke: none }
+#modelList .modelGroup::after { content: ""; height: 1px; flex: 1; background: var(--rule) }
+#modelList a { color: inherit; text-decoration: none }
+#modelList a::after { content: " ↗"; color: var(--muted); font-size: 13px; white-space: nowrap }
+#modelList a:hover { text-decoration: underline; text-underline-offset: 3px }
+#modelList section > a { font-size: 13px; font-weight: 500; padding: 7px 3px }
+#modelList section {
+  background: white; border: 1px solid var(--rule); border-radius: 14px; padding: 12px 16px;
+  display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 6px 10px; align-items: center;
+}
+#modelList section > :is(button, span, a) { grid-area: 1 / 2 }
+#modelList .modelHeading { text-wrap: balance; display: flex; flex-wrap: wrap; align-items: baseline; gap: 1px 10px }
+#modelList .modelNotes, #modelList .sizes, #modelList .warning { grid-column: 1 / -1 }
+#modelList .modelNotes {
+  display: grid; grid-template-columns: auto 1fr; gap: 3px 10px;
+  margin: 0; font-size: 14px; line-height: 1.4;
+}
+#modelList .modelNotes dt { font-weight: 650; font-size: 13px; line-height: 1.5 }
+#modelList .pro { color: #35603b }
+#modelList .con { color: #984216 }
+#modelList .current { border-color: #b7c9ae; background: #f4f8ef }
+#modelList h3, #modelList h4 { margin: 0; font-size: 15px; line-height: 1.4; overflow-wrap: anywhere }
+#modelList p { font-size: 13px; line-height: 1.45; margin: 0 }
+#modelList .sizes { font-size: 12px; text-wrap: balance }
+#modelList .warning, #modelError { color: #984216 }
+#modelList button, #modelList span { flex-shrink: 0; font-size: 13px }
+#modelList button { border: 1px solid #d9d8cc; padding: 7px 12px }
+#modelList button:disabled { color: #878a7f }
+#modelList span { color: #35603b; font-weight: 600; padding: 0 5px }
+#modelList .current span::before { content: "✓"; margin-right: 5px }
+#modelJob, #modelError { padding: 12px 14px; border-radius: 12px; font-size: 14px; margin-bottom: 12px; overflow-wrap: anywhere }
+#modelJob, #modelTask { background: #f2f1e8 }
+#modelError { background: #fff0dc }
+#modelTask { margin: 0 auto 8px; display: flex; padding: 6px 12px; font-size: 13px }
+#modelTask::after { content: "›"; font-size: 17px }
+#modelTask:hover { background: #e9e8df }
+#modelJob progress { display: block; width: 100%; margin: 6px 0; accent-color: #44845b }
+#cancelDownload, #modelRetry { padding: 5px 8px; margin: 4px -8px 0; text-decoration: underline; font-size: 13px }
+#modelRetry { margin: -6px 0 12px }
+#modelImpact, #flashLicense a { color: var(--ink) }
+.modelButtons { display: flex; justify-content: flex-end; gap: 8px; margin-top: 26px }
+.modelButtons .primary:hover { background: #f8cb27 }
+@media (max-width: 680px) {
+  footer { flex-direction: column; gap: 6px; padding-top: 6px }
+  footer p { padding-left: 0; border: none }
+}
+@media (max-width: 570px) {
+  header { padding: 15px 14px }
+  #models { padding: 20px 14px }
+  #models .x { top: 13px; right: 9px }
+  #modelList section { padding: 12px; row-gap: 8px }
+  #modelList .modelNotes { font-size: 13px; column-gap: 8px }
+  #modelList button { padding: 7px 9px }
+  #modelList .sizes { line-height: 1.5 }
+  #model { padding-right: 3px; gap: 4px; min-width: 0 }
+  .select { min-width: 0 }
+  .brand { font-size: 21px; gap: 5px }
+  .brand svg { width: 29px; height: 29px }
+  nav { gap: 3px }
+  nav button { font-size: 12px; padding: 7px 8px; gap: 2px }
+  #connect span, .select svg { display: none }
+  #connect { padding: 9px; margin-right: 4px }
+  main { padding: 0 14px }
+  #welcome { margin-bottom: 23px }
+  .cake { width: 138px; margin-bottom: 9px }
+  #welcome p { margin: 10px auto 0; max-width: 285px; font-size: 15px }
+  #composer { padding: 15px 12px 12px; border-radius: 19px }
+  #prompt { font-size: 16px }
+  .tools { gap: 5px; font-size: 12px }
+  select { font-size: 12px; max-width: 120px }
+  #model { max-width: 43% }
+  #model i { flex-shrink: 0 }
+  #modelName { overflow: hidden; text-overflow: ellipsis; white-space: nowrap }
+  .select { padding: 3px }
+  #ideas { gap: 7px; margin: 15px auto 5px }
+  #ideas button { padding: 7px 9px; font-size: 12px; gap: 4px }
+  #ideas svg { display: none }
+  #send, #stop { width: 36px; height: 36px }
+  #dock { padding-bottom: 35px }
+  #privacy { padding-top: 18px }
+  body.active #privacy { padding-top: 8px }
+  body.active #messages { margin: 22px 0 }
+}

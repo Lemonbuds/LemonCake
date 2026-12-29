@@ -1,0 +1,18 @@
+#!/usr/bin/env python3
+"""Start the installed LemonCake runtime using this checkout's web interface."""
+from importlib.metadata import PackageNotFoundError, version
+from pathlib import Path
+import sys
+
+root = Path(__file__).resolve().parent
+required = (root / "VERSION").read_text().split()[0]
+try:
+    if version("lemoncake") != required:
+        raise PackageNotFoundError
+except PackageNotFoundError:
+    raise SystemExit(f"Install the matching runtime with python3 -m pip install lemoncake=={required}")
+
+from lemoncake.app import main
+
+sys.path.insert(0, str(root / "app"))
+main.console_main()
