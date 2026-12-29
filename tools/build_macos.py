@@ -36,7 +36,7 @@ def build(source: Path, installer: Path, work: Path, identity="-") -> Path:
     run("swiftc", "-swift-version", "5", "-target", "arm64-apple-macosx13.0", "-O",
         source / "tools/Lemoncake.swift", "-o", executable)
     icon(source / "app/web/favicon.svg", resources / "Lemoncake.icns", work)
-    for file in (installer, source / "LICENSE", source / "NOTICE"):
+    for file in (installer, source / "LICENSE", source / "NOTICE", source / "ENGINE-LICENSE.txt"):
         shutil.copyfile(file, resources / file.name)
     info = dict(CFBundleName="Lemoncake", CFBundleDisplayName="Lemoncake", CFBundlePackageType="APPL",
                 CFBundleIdentifier="com.lemonbuds.lemoncake", CFBundleExecutable="Lemoncake",
@@ -56,6 +56,7 @@ def build(source: Path, installer: Path, work: Path, identity="-") -> Path:
         "2. Open Lemoncake from Applications. If asked, install Apple’s tools and click Try Again.\n"
         "3. Choose a model in your browser. Review its size before clicking Download.\n"
         "4. Once installed, click Switch to start chatting.\n\n"
+        "Free for personal use and noncommercial research. Commercial use requires a paid engine license.\n"
         "The first setup needs an internet connection. Model downloads are separate.\n"
         "Keep Lemoncake open while you chat. Stop & Quit frees the model’s memory.\n"
         "You are solely responsible for your use of this alpha and its outputs.\n",

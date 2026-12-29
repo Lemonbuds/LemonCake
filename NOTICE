@@ -3,3 +3,5 @@ This distribution includes the web interface and launchers from Lemoncake 0.5.0a
 The installer has been modified to fetch the runtime from PyPI and the web
 interface links to the standalone project. The runtime includes its own notices.
 Model weights are distributed separately under the terms of each model card.
+
+The 0.5.0a5 runtime includes a separately licensed engine. See ENGINE-LICENSE.txt.

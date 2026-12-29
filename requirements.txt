@@ -1,1 +1,1 @@
-lemoncake==0.5.0a4
+lemoncake==0.5.0a5

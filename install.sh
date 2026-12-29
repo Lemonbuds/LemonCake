@@ -1,5 +1,5 @@
 #!/bin/sh
-# Lemoncake 0.5.0a4 for Apple silicon and Linux. Run with sh install.sh.
+# Lemoncake 0.5.0a5 for Apple silicon and Linux. Run with sh install.sh.
 # The outer block must arrive intact before a piped install can start.
 {
     set -eu
@@ -10,6 +10,7 @@
     fi
     exec python3 -IB - "$@" <<'LEMONCAKE_INSTALLER'
 import fcntl
+import hashlib
 import os
 from pathlib import Path
 import platform
@@ -18,8 +19,13 @@ import subprocess
 import sys
 import tempfile
 
-VERSION = "0.5.0a4"
-DIGEST = "5a26f514e2f1c3a71bc2f3c33ae26e0863e452364a996b2a9a0b3ba0390e0234"
+VERSION = "0.5.0a5"
+WHEELS = {
+    "lemoncake-0.5.0a5-cp39-abi3-macosx_11_0_arm64.whl": "7eee3783043c24392a8628fafd1f851822384a05d8d28853c1adced90fa6aeec",
+    "lemoncake-0.5.0a5-cp39-abi3-manylinux_2_36_aarch64.whl": "08f7f30621996b2e6c89f8419c77eeb482a426a56121da963ade0d06ef6d6522",
+    "lemoncake-0.5.0a5-cp39-abi3-manylinux_2_36_x86_64.whl": "97e13fae29bf14524159d66dc70bada57d4814bcc36bdeb04c08de20c5f3ea07",
+}
+DIGEST = hashlib.sha256("".join(WHEELS.values()).encode()).hexdigest()
 MARK = ".lemoncake-wheel"
 HOME = Path(os.environ.get("HOME", ""))
 ROOT = HOME / ".local/share/lemoncake"
@@ -67,16 +73,29 @@ def prepare():
     try:
         if subprocess.call([sys.executable, "-I", "-m", "venv", folder], stdout=sys.stderr):
             sys.exit("Could not create a private Python environment. On Debian or Ubuntu install python3-venv.")
-        wheel = "https://files.pythonhosted.org/packages/60/53/01baff25b2b0138bb820f7c66e835737b815e685b276e54e127546b8f5de/lemoncake-0.5.0a4-py3-none-any.whl#sha256=" + DIGEST
         # Keep package installs in this environment even with custom pip destinations.
         sources = {"PIP_NO_INDEX", "PIP_FIND_LINKS", "PIP_INDEX_URL", "PIP_EXTRA_INDEX_URL", "PIP_CERT"}
         env = {k: v for k, v in os.environ.items() if not k.startswith("PIP_") or k in sources}
         env["PIP_CONFIG_FILE"] = os.devnull
+        note("Free for personal use and noncommercial research. Commercial use requires a paid engine license.")
+        note("https://github.com/Lemonbuds/LemonCake/blob/main/ENGINE-LICENSE.txt")
+        packages = folder / "downloads"
+        packages.mkdir()
+        command = [folder / "bin/python", "-I", "-m", "pip", "download", "--only-binary=:all:",
+                   "--no-deps", "--no-input", "--disable-pip-version-check", "--no-cache-dir",
+                   "--quiet", "--dest", packages, "lemoncake==" + VERSION]
+        if subprocess.call(command, env=env, stdout=sys.stderr):
+            sys.exit("No compatible LemonCake download. Check your network, Python and platform.")
+        files = list(packages.glob("*.whl"))
+        if len(files) != 1 or WHEELS.get(files[0].name) != hashlib.sha256(files[0].read_bytes()).hexdigest():
+            sys.exit("The wheel did not match the expected SHA-256 digest. Installation cancelled.")
+        wheel = files[0]
         result = subprocess.call([folder / "bin/python", "-I", "-m", "pip", "install",
                                   "--only-binary=:all:", "--no-input", "--disable-pip-version-check",
                                   "--quiet", "--no-cache-dir", wheel], env=env, stdout=sys.stderr)
         if result:
             sys.exit("Could not install the Python packages. Check your connection and try again.")
+        shutil.rmtree(packages)
         if not works(folder):
             sys.exit("Lemoncake could not start. Check your Python installation and retry.")
         (folder / MARK).write_text(DIGEST)

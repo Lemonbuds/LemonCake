@@ -117,14 +117,14 @@ private final class Launcher: NSObject, ObservableObject, NSApplicationDelegate 
         show(.preparing, "Checking your Mac…", "Looking for Apple’s Command Line Tools.")
         run("/usr/bin/xcode-select", ["-p"]) { code, _ in
             guard code == 0 else {
-                self.show(.needsTools, "One more step", "Lemoncake uses Apple’s free Command Line Tools to run models on this Mac. Choose Install in the next window.")
+                self.show(.needsTools, "One more step", "Lemoncake uses Python from Apple’s free Command Line Tools. Choose Install in the next window.")
                 return
             }
             guard let script = Bundle.main.path(forResource: "install", ofType: "sh") else {
                 self.show(.failed, "Incomplete app", "Copy Lemoncake from the disk image again.")
                 return
             }
-            self.show(.preparing, "Preparing Lemoncake…", "First setup downloads a few software packages. This can take several minutes. You’ll choose your model later.")
+            self.show(.preparing, "Preparing Lemoncake…", "Free for personal use and noncommercial research. Commercial use requires a paid engine license. First setup downloads the runtime.")
             self.run("/bin/sh", [script, "--app"]) { status, path in
                 guard status == 0, path.hasSuffix("/bin/lemoncake") else {
                     self.show(.failed, "Setup could not finish", "Check your internet connection, available disk space and Apple’s Command Line Tools, then try again.")

@@ -1,0 +1,47 @@
+LemonCake Engine License 1.0
+Copyright 2026 Lemonbuds contributors. All rights reserved except as granted below.
+
+Scope
+This license covers the LemonCake engine binaries distributed with this notice,
+including the native inference libraries, compiled runtime modules and their
+engine data. The application interface, launchers and Python source files
+are separately licensed under Apache License 2.0. Third-party components and
+model weights remain subject to their own terms. Nothing here restricts rights
+you already have under another license, including for earlier versions.
+
+Free use
+You may install, copy and run the engine worldwide, without payment, for
+personal noncommercial use and noncommercial research. You may publish
+research results and benchmarks. Research includes independent or institutional
+experiments whose purpose is to generate knowledge, including funded academic
+work. Research aimed at developing or improving a commercial product or
+service is commercial use.
+
+Commercial use
+Any commercial use of the engine requires a separate paid written license
+from the LemonCake rights holders before use. This includes use for business
+operations, paid client work, commercial product development, embedding in
+products and providing hosted services for commercial advantage. A free
+product or service can still have a commercial purpose. Mere redistribution
+as permitted below does not require a commercial license.
+
+Distribution
+The Python Software Foundation, its successors and assigns, PyPI users,
+public and private mirrors and anyone else may freely copy, host, archive
+and redistribute the complete unmodified distribution, including all licenses
+and notices, worldwide, royalty-free and without additional permission.
+This distribution grant is perpetual, irrevocable and nonexclusive.
+Redistribution does not authorize commercial use of the engine.
+
+Other terms
+No rights are granted beyond the permissions above. These restrictions apply
+only to the extent allowed by applicable law. This license imposes no separate
+restrictions on generated output. It grants no rights to third-party content.
+To the fullest extent permitted by law, the engine is provided "AS IS",
+without warranties of any kind, including merchantability, fitness for a
+particular purpose and noninfringement. The rights holders are not liable
+for damages arising from use of the engine to the extent allowed by law.
+
+Commercial inquiries
+Open a licensing inquiry at https://github.com/Lemonbuds/LemonCake/issues
+and request a private follow-up. Do not post confidential information.
